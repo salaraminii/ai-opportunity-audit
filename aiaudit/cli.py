@@ -141,6 +141,15 @@ def parse_min_priority(text: str) -> float:
     return value
 
 
+def parse_max_cost(text: str) -> str:
+    """Parse one "--max-cost LEVEL" value. The level must be a cost level name."""
+    if text not in COST_LEVELS:
+        raise argparse.ArgumentTypeError(
+            f"'{text}' is not a cost level. Use --list-cost-levels to see the names"
+        )
+    return text
+
+
 def parse_exclude(text: str) -> str:
     """Parse one "--exclude KEY" or "--include KEY" value. The key must be an opportunity key."""
     known = {item.key for item in CATALOG}
@@ -424,6 +433,14 @@ def main(argv: list[str] | None = None) -> int:
         "The default is to hide none.",
     )
     parser.add_argument(
+        "--max-cost",
+        type=parse_max_cost,
+        default=None,
+        metavar="LEVEL",
+        help="Hide the opportunities with a higher cost level than LEVEL "
+        "(low, medium or high). The default is to hide none.",
+    )
+    parser.add_argument(
         "--exclude",
         type=parse_exclude,
         action="append",
@@ -559,6 +576,16 @@ def main(argv: list[str] | None = None) -> int:
         results = [r for r in results if r.opportunity.area == args.area]
     if args.min_priority is not None:
         results = [r for r in results if r.priority >= args.min_priority]
+    if args.max_cost is not None:
+        # Levels are listed from low to high, so a lower index is a lower cost.
+        # An opportunity with no cost estimate is kept.
+        limit = list(COST_LEVELS).index(args.max_cost)
+        results = [
+            r
+            for r in results
+            if r.opportunity.cost_per_month is None
+            or list(COST_LEVELS).index(r.opportunity.cost_per_month) <= limit
+        ]
     results = sorted(results, key=SORT_KEYS[args.sort], reverse=args.reverse)
     if args.top:
         results = results[: args.top]
@@ -566,6 +593,8 @@ def main(argv: list[str] | None = None) -> int:
         hints = []
         if args.min_priority is not None or args.top:
             hints.append("Try a lower --min-priority or a higher --top.")
+        if args.max_cost is not None:
+            hints.append("Try a higher --max-cost.")
         if args.quadrant:
             hints.append("Try another --quadrant.")
         if args.area:

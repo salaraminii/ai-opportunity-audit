@@ -41,6 +41,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] `--reverse` option that reverses the order that `--sort` gives
 - [x] `--show KEY` option that prints the details of one opportunity
 - [x] `--show` prints the title, description, risks and GDPR notes in the language of `--lang`
+- [x] `--max-cost LEVEL` option that hides the opportunities with a higher cost level than LEVEL
 
 ## Catalog
 
