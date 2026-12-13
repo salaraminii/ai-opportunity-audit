@@ -77,6 +77,11 @@ These options print a list and stop. They do not need an answers file.
   most expensive. For example, `--max-cost medium` hides the `high` ones. An
   opportunity with no cost estimate is kept. Use `--list-cost-levels` to see the
   ranges. The default is to hide none. It runs before `--top`.
+- `--min-hours NUMBER`: hide the opportunities that save fewer hours per week
+  than NUMBER. The check uses the highest hours estimate, after the fit is
+  applied. An opportunity with no estimate counts as zero hours. The number
+  must be 0 or more. The default is to hide none. It runs before `--top`.
+  See `--sort hours`.
 - `--exclude KEY`: hide the opportunity with this key, for example
   `--exclude support_faq_assistant`. Use `--list-opportunities` to see the keys.
   Use this option more than one time for more opportunities. The default is

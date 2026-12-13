@@ -8,6 +8,7 @@ The newest changes are at the top.
 ### Added
 
 - `--max-cost LEVEL` option that hides the opportunities with a higher cost level than LEVEL.
+- `--min-hours NUMBER` option that hides the opportunities that save fewer hours per week than NUMBER.
 - `--sort hours` key that sorts the opportunities by the hours saved per week.
 - `--total-hours` option that prints only the total hours saved per week for the opportunities the filters leave.
 - `--count` option that prints only how many opportunities the filters leave.

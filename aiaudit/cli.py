@@ -141,6 +141,17 @@ def parse_min_priority(text: str) -> float:
     return value
 
 
+def parse_min_hours(text: str) -> float:
+    """Parse one "--min-hours NUMBER" value. The number must be 0 or more."""
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"'{text}' is not a number") from None
+    if value < 0:
+        raise argparse.ArgumentTypeError(f"'{text}' must be 0 or more")
+    return value
+
+
 def parse_max_cost(text: str) -> str:
     """Parse one "--max-cost LEVEL" value. The level must be a cost level name."""
     if text not in COST_LEVELS:
@@ -441,6 +452,14 @@ def main(argv: list[str] | None = None) -> int:
         "(low, medium or high). The default is to hide none.",
     )
     parser.add_argument(
+        "--min-hours",
+        type=parse_min_hours,
+        default=None,
+        metavar="NUMBER",
+        help="Hide the opportunities that save fewer hours per week than this number, "
+        "using the highest estimate. The default is to hide none.",
+    )
+    parser.add_argument(
         "--exclude",
         type=parse_exclude,
         action="append",
@@ -586,6 +605,13 @@ def main(argv: list[str] | None = None) -> int:
             if r.opportunity.cost_per_month is None
             or list(COST_LEVELS).index(r.opportunity.cost_per_month) <= limit
         ]
+    if args.min_hours is not None:
+        # An opportunity with no hours estimate counts as zero hours.
+        results = [
+            r
+            for r in results
+            if (r.hours_saved[1] if r.hours_saved is not None else 0) >= args.min_hours
+        ]
     results = sorted(results, key=SORT_KEYS[args.sort], reverse=args.reverse)
     if args.top:
         results = results[: args.top]
@@ -595,6 +621,8 @@ def main(argv: list[str] | None = None) -> int:
             hints.append("Try a lower --min-priority or a higher --top.")
         if args.max_cost is not None:
             hints.append("Try a higher --max-cost.")
+        if args.min_hours is not None:
+            hints.append("Try a lower --min-hours.")
         if args.quadrant:
             hints.append("Try another --quadrant.")
         if args.area:
