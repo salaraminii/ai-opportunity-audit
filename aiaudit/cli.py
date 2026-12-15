@@ -152,6 +152,17 @@ def parse_min_hours(text: str) -> float:
     return value
 
 
+def parse_min_impact(text: str) -> int:
+    """Parse one "--min-impact NUMBER" value. The number must be from 1 to 5."""
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"'{text}' is not a whole number") from None
+    if not 1 <= value <= 5:
+        raise argparse.ArgumentTypeError(f"'{text}' must be from 1 to 5")
+    return value
+
+
 def parse_max_cost(text: str) -> str:
     """Parse one "--max-cost LEVEL" value. The level must be a cost level name."""
     if text not in COST_LEVELS:
@@ -452,6 +463,14 @@ def main(argv: list[str] | None = None) -> int:
         "(low, medium or high). The default is to hide none.",
     )
     parser.add_argument(
+        "--min-impact",
+        type=parse_min_impact,
+        default=None,
+        metavar="NUMBER",
+        help="Hide the opportunities with an impact below this number (1 to 5). "
+        "The default is to hide none.",
+    )
+    parser.add_argument(
         "--min-hours",
         type=parse_min_hours,
         default=None,
@@ -605,6 +624,8 @@ def main(argv: list[str] | None = None) -> int:
             if r.opportunity.cost_per_month is None
             or list(COST_LEVELS).index(r.opportunity.cost_per_month) <= limit
         ]
+    if args.min_impact is not None:
+        results = [r for r in results if r.impact >= args.min_impact]
     if args.min_hours is not None:
         # An opportunity with no hours estimate counts as zero hours.
         results = [
@@ -623,6 +644,8 @@ def main(argv: list[str] | None = None) -> int:
             hints.append("Try a higher --max-cost.")
         if args.min_hours is not None:
             hints.append("Try a lower --min-hours.")
+        if args.min_impact is not None:
+            hints.append("Try a lower --min-impact.")
         if args.quadrant:
             hints.append("Try another --quadrant.")
         if args.area:

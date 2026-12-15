@@ -43,6 +43,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] `--show` prints the title, description, risks and GDPR notes in the language of `--lang`
 - [x] `--max-cost LEVEL` option that hides the opportunities with a higher cost level than LEVEL
 - [x] `--min-hours NUMBER` option that hides the opportunities that save fewer hours per week than NUMBER
+- [x] `--min-impact NUMBER` option that hides the opportunities with an impact below NUMBER
 
 ## Catalog
 
