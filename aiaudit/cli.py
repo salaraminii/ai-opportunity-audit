@@ -163,6 +163,17 @@ def parse_min_impact(text: str) -> int:
     return value
 
 
+def parse_min_fit(text: str) -> float:
+    """Parse one "--min-fit NUMBER" value. The number must be from 0 to 1."""
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"'{text}' is not a number") from None
+    if not 0 <= value <= 1:
+        raise argparse.ArgumentTypeError(f"'{text}' must be from 0 to 1")
+    return value
+
+
 def parse_max_cost(text: str) -> str:
     """Parse one "--max-cost LEVEL" value. The level must be a cost level name."""
     if text not in COST_LEVELS:
@@ -463,6 +474,14 @@ def main(argv: list[str] | None = None) -> int:
         "(low, medium or high). The default is to hide none.",
     )
     parser.add_argument(
+        "--min-fit",
+        type=parse_min_fit,
+        default=None,
+        metavar="NUMBER",
+        help="Hide the opportunities with a fit below this number (0 to 1). "
+        "The default is to hide none.",
+    )
+    parser.add_argument(
         "--min-impact",
         type=parse_min_impact,
         default=None,
@@ -624,6 +643,8 @@ def main(argv: list[str] | None = None) -> int:
             if r.opportunity.cost_per_month is None
             or list(COST_LEVELS).index(r.opportunity.cost_per_month) <= limit
         ]
+    if args.min_fit is not None:
+        results = [r for r in results if r.fit >= args.min_fit]
     if args.min_impact is not None:
         results = [r for r in results if r.impact >= args.min_impact]
     if args.min_hours is not None:
@@ -646,6 +667,8 @@ def main(argv: list[str] | None = None) -> int:
             hints.append("Try a lower --min-hours.")
         if args.min_impact is not None:
             hints.append("Try a lower --min-impact.")
+        if args.min_fit is not None:
+            hints.append("Try a lower --min-fit.")
         if args.quadrant:
             hints.append("Try another --quadrant.")
         if args.area:
