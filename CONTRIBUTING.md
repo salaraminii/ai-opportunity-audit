@@ -5,7 +5,7 @@ Thank you for your help. This guide explains how to change the project.
 ## Set up
 
 ```bash
-git clone https://github.com/salaramini1993/ai-opportunity-audit.git
+git clone https://github.com/salaraminii/ai-opportunity-audit.git
 cd ai-opportunity-audit
 pip install -e ".[test]"
 pytest

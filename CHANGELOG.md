@@ -5,6 +5,10 @@ The newest changes are at the top.
 
 ## Unreleased
 
+## 0.1.0 - 2026-12-17
+
+First release.
+
 ### Added
 
 - `--max-cost LEVEL` option that hides the opportunities with a higher cost level than LEVEL.

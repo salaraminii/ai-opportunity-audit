@@ -1,10 +1,18 @@
 # AI Opportunity Audit
 
+[![Tests](https://github.com/salaraminii/ai-opportunity-audit/actions/workflows/tests.yml/badge.svg)](https://github.com/salaraminii/ai-opportunity-audit/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12%20%7C%203.13-blue)
+[![License](https://img.shields.io/github/license/salaraminii/ai-opportunity-audit)](LICENSE)
+
 **Find where AI can help a small business, and what to do first.**
 
 This tool helps an AI consultant do an audit of a small business.
 The tool asks yes/no questions about the business. Then it finds the AI
 opportunities that fit, gives each one a score, and makes a report.
+
+![Example HTML report with priority list and impact/effort chart](docs/report-example.png)
+
+*Example: HTML report for the `examples/online_shop.json` answers.*
 
 ## What the tool does
 
@@ -19,7 +27,7 @@ opportunities that fit, gives each one a score, and makes a report.
 You must have Python 3.10 or later.
 
 ```bash
-git clone https://github.com/salaramini1993/ai-opportunity-audit.git
+git clone https://github.com/salaraminii/ai-opportunity-audit.git
 cd ai-opportunity-audit
 pip install .
 ```
