@@ -46,6 +46,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] `--min-impact NUMBER` option that hides the opportunities with an impact below NUMBER
 - [x] `--min-fit NUMBER` option that hides the opportunities with a fit below NUMBER
 - [x] `--max-effort NUMBER` option that hides the opportunities with an effort above NUMBER (1 to 5)
+- [x] `--bottom NUMBER` option that shows only the last opportunities in the `--sort` order
 
 ## Catalog
 

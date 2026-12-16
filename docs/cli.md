@@ -68,6 +68,11 @@ These options print a list and stop. They do not need an answers file.
 - `--top NUMBER`: show only the NUMBER opportunities with the highest
   priority. The number must be 1 or more. The default is to show all
   opportunities that fit.
+- `--bottom NUMBER`: show only the last NUMBER opportunities in the order that
+  `--sort` gives. For example, with the default sort, `--bottom 3` shows the
+  three lowest-priority opportunities. The number must be 1 or more. It runs
+  after `--top`. If the number is more than the opportunities left, all of them
+  are shown. The default is to show all opportunities that fit.
 - `--min-priority NUMBER`: hide the opportunities with a priority below
   NUMBER. The number must be 0 or more. The default is to hide none.
   It runs before `--top`.

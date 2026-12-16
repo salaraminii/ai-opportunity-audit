@@ -130,6 +130,17 @@ def parse_top(text: str) -> int:
     return value
 
 
+def parse_bottom(text: str) -> int:
+    """Parse one "--bottom NUMBER" value. The number must be 1 or more."""
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"'{text}' is not a whole number") from None
+    if value < 1:
+        raise argparse.ArgumentTypeError(f"'{text}' must be 1 or more")
+    return value
+
+
 def parse_min_priority(text: str) -> float:
     """Parse one "--min-priority NUMBER" value. The number must be 0 or more."""
     try:
@@ -458,6 +469,14 @@ def main(argv: list[str] | None = None) -> int:
         "The default is to show all opportunities that fit.",
     )
     parser.add_argument(
+        "--bottom",
+        type=parse_bottom,
+        default=None,
+        metavar="NUMBER",
+        help="Show only the last N opportunities in the order that --sort gives. "
+        "The default is to show all opportunities that fit.",
+    )
+    parser.add_argument(
         "--count",
         action="store_true",
         help="Print only how many opportunities are left after the filters",
@@ -678,6 +697,9 @@ def main(argv: list[str] | None = None) -> int:
     results = sorted(results, key=SORT_KEYS[args.sort], reverse=args.reverse)
     if args.top:
         results = results[: args.top]
+    if args.bottom:
+        # Keep the last N of the list. A number above the list size keeps all of it.
+        results = results[-args.bottom :]
     if shown_before_filters and not results and not args.quiet:
         hints = []
         if args.min_priority is not None or args.top:

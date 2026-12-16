@@ -21,6 +21,7 @@ The newest changes are at the top.
 - `--out FILE` option that writes the report to a file.
 - `--quiet` option that hides the warnings. Errors are still shown.
 - `--top NUMBER` option that shows only the highest-priority opportunities.
+- `--bottom NUMBER` option that shows only the last opportunities in the `--sort` order.
 - `--include KEY` option that shows only the chosen opportunities. It can be repeated.
 - `--quadrant NAME` option that shows only one quadrant.
 - `--area NAME` option that shows only the opportunities in one area.
