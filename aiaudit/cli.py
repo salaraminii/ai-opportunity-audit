@@ -183,6 +183,17 @@ def parse_max_cost(text: str) -> str:
     return text
 
 
+def parse_max_effort(text: str) -> int:
+    """Parse one "--max-effort NUMBER" value. The number must be from 1 to 5."""
+    try:
+        value = int(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"'{text}' is not a whole number") from None
+    if not 1 <= value <= 5:
+        raise argparse.ArgumentTypeError(f"'{text}' must be from 1 to 5")
+    return value
+
+
 def parse_exclude(text: str) -> str:
     """Parse one "--exclude KEY" or "--include KEY" value. The key must be an opportunity key."""
     known = {item.key for item in CATALOG}
@@ -482,6 +493,14 @@ def main(argv: list[str] | None = None) -> int:
         "The default is to hide none.",
     )
     parser.add_argument(
+        "--max-effort",
+        type=parse_max_effort,
+        default=None,
+        metavar="NUMBER",
+        help="Hide the opportunities with an effort above this number (1 to 5). "
+        "The default is to hide none.",
+    )
+    parser.add_argument(
         "--min-impact",
         type=parse_min_impact,
         default=None,
@@ -645,6 +664,8 @@ def main(argv: list[str] | None = None) -> int:
         ]
     if args.min_fit is not None:
         results = [r for r in results if r.fit >= args.min_fit]
+    if args.max_effort is not None:
+        results = [r for r in results if r.effort <= args.max_effort]
     if args.min_impact is not None:
         results = [r for r in results if r.impact >= args.min_impact]
     if args.min_hours is not None:
@@ -669,6 +690,8 @@ def main(argv: list[str] | None = None) -> int:
             hints.append("Try a lower --min-impact.")
         if args.min_fit is not None:
             hints.append("Try a lower --min-fit.")
+        if args.max_effort is not None:
+            hints.append("Try a higher --max-effort.")
         if args.quadrant:
             hints.append("Try another --quadrant.")
         if args.area:

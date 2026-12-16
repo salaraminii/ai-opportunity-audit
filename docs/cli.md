@@ -89,6 +89,11 @@ These options print a list and stop. They do not need an answers file.
   fit is a number from 0 to 1 that shows how well the answers match the
   opportunity. The number must be from 0 to 1. The default is to hide none. It
   runs before `--top`. See `docs/scoring.md`.
+- `--max-effort NUMBER`: hide the opportunities with an effort above this
+  number. The effort is a whole number from 1 to 5, where 1 is the least work.
+  The number must be a whole number from 1 to 5. For example, `--max-effort 2`
+  shows only the opportunities that need little work. The default is to hide
+  none. It runs before `--top`. See `docs/scoring.md`.
 - `--exclude KEY`: hide the opportunity with this key, for example
   `--exclude support_faq_assistant`. Use `--list-opportunities` to see the keys.
   Use this option more than one time for more opportunities. The default is
