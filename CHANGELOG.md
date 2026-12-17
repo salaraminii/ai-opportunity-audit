@@ -5,6 +5,10 @@ The newest changes are at the top.
 
 ## Unreleased
 
+### Added
+
+- `--max-hours NUMBER` option that hides the opportunities that save more hours per week than NUMBER.
+
 ## 0.1.0 - 2026-12-17
 
 First release.

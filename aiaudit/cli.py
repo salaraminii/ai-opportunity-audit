@@ -536,6 +536,14 @@ def main(argv: list[str] | None = None) -> int:
         "using the highest estimate. The default is to hide none.",
     )
     parser.add_argument(
+        "--max-hours",
+        type=parse_min_hours,
+        default=None,
+        metavar="NUMBER",
+        help="Hide the opportunities that save more hours per week than this number, "
+        "using the highest estimate. The default is to hide none.",
+    )
+    parser.add_argument(
         "--exclude",
         type=parse_exclude,
         action="append",
@@ -694,6 +702,13 @@ def main(argv: list[str] | None = None) -> int:
             for r in results
             if (r.hours_saved[1] if r.hours_saved is not None else 0) >= args.min_hours
         ]
+    if args.max_hours is not None:
+        # An opportunity with no hours estimate counts as zero hours.
+        results = [
+            r
+            for r in results
+            if (r.hours_saved[1] if r.hours_saved is not None else 0) <= args.max_hours
+        ]
     results = sorted(results, key=SORT_KEYS[args.sort], reverse=args.reverse)
     if args.top:
         results = results[: args.top]
@@ -708,6 +723,8 @@ def main(argv: list[str] | None = None) -> int:
             hints.append("Try a higher --max-cost.")
         if args.min_hours is not None:
             hints.append("Try a lower --min-hours.")
+        if args.max_hours is not None:
+            hints.append("Try a higher --max-hours.")
         if args.min_impact is not None:
             hints.append("Try a lower --min-impact.")
         if args.min_fit is not None:

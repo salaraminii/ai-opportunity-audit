@@ -87,6 +87,11 @@ These options print a list and stop. They do not need an answers file.
   applied. An opportunity with no estimate counts as zero hours. The number
   must be 0 or more. The default is to hide none. It runs before `--top`.
   See `--sort hours`.
+- `--max-hours NUMBER`: hide the opportunities that save more hours per week
+  than NUMBER. The check uses the highest hours estimate, the same as
+  `--min-hours`. An opportunity with no estimate counts as zero hours, so it is
+  kept when NUMBER is 0 or more. The number must be 0 or more. The default is
+  to hide none. It runs before `--top`.
 - `--min-impact NUMBER`: hide the opportunities with an impact below this
   number. The impact is a whole number from 1 to 5. The number must be a whole
   number from 1 to 5. The default is to hide none. It runs before `--top`.
