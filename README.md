@@ -279,6 +279,7 @@ These files in `docs/` give more detail:
 - [docs/scoring.md](docs/scoring.md): how the scores are calculated.
 - [docs/report_formats.md](docs/report_formats.md): the report formats and CSV columns.
 - [docs/glossary.md](docs/glossary.md): the words that the audit uses.
+- [docs/faq.md](docs/faq.md): answers to common questions.
 - [docs/examples.md](docs/examples.md): the example business files.
 - [docs/catalog.md](docs/catalog.md): the catalog fields and checks.
 - [docs/interview.md](docs/interview.md): how to run an audit interview.
