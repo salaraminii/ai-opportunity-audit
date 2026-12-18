@@ -48,6 +48,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] `--max-effort NUMBER` option that hides the opportunities with an effort above NUMBER (1 to 5)
 - [x] `--bottom NUMBER` option that shows only the last opportunities in the `--sort` order
 - [x] `--max-hours NUMBER` option that hides the opportunities that save more hours per week than NUMBER
+- [x] `--min-effort NUMBER` option that hides the opportunities with an effort below NUMBER (1 to 5)
 
 ## Catalog
 

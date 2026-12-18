@@ -104,6 +104,10 @@ These options print a list and stop. They do not need an answers file.
   The number must be a whole number from 1 to 5. For example, `--max-effort 2`
   shows only the opportunities that need little work. The default is to hide
   none. It runs before `--top`. See `docs/scoring.md`.
+- `--min-effort NUMBER`: hide the opportunities with an effort below this
+  number. The number must be a whole number from 1 to 5. For example,
+  `--min-effort 4` shows only the opportunities that need a lot of work. The
+  default is to hide none. It runs before `--top`. See `docs/scoring.md`.
 - `--exclude KEY`: hide the opportunity with this key, for example
   `--exclude support_faq_assistant`. Use `--list-opportunities` to see the keys.
   Use this option more than one time for more opportunities. The default is
