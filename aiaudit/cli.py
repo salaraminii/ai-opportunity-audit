@@ -216,6 +216,15 @@ def parse_min_effort(text: str) -> int:
     return value
 
 
+def parse_min_cost(text: str) -> str:
+    """Parse one "--min-cost LEVEL" value. The level must be a cost level name."""
+    if text not in COST_LEVELS:
+        raise argparse.ArgumentTypeError(
+            f"'{text}' is not a cost level. Use --list-cost-levels to see the names"
+        )
+    return text
+
+
 def parse_exclude(text: str) -> str:
     """Parse one "--exclude KEY" or "--include KEY" value. The key must be an opportunity key."""
     known = {item.key for item in CATALOG}
@@ -515,6 +524,15 @@ def main(argv: list[str] | None = None) -> int:
         "(low, medium or high). The default is to hide none.",
     )
     parser.add_argument(
+        "--min-cost",
+        type=parse_min_cost,
+        default=None,
+        metavar="LEVEL",
+        help="Hide the opportunities with a lower cost level than LEVEL "
+        "(low, medium or high). An opportunity with no cost estimate is hidden. "
+        "The default is to hide none.",
+    )
+    parser.add_argument(
         "--min-fit",
         type=parse_min_fit,
         default=None,
@@ -708,6 +726,15 @@ def main(argv: list[str] | None = None) -> int:
             if r.opportunity.cost_per_month is None
             or list(COST_LEVELS).index(r.opportunity.cost_per_month) <= limit
         ]
+    if args.min_cost is not None:
+        # An opportunity with no cost estimate is hidden, because its cost is unknown.
+        floor = list(COST_LEVELS).index(args.min_cost)
+        results = [
+            r
+            for r in results
+            if r.opportunity.cost_per_month is not None
+            and list(COST_LEVELS).index(r.opportunity.cost_per_month) >= floor
+        ]
     if args.min_fit is not None:
         results = [r for r in results if r.fit >= args.min_fit]
     if args.max_effort is not None:
@@ -742,6 +769,8 @@ def main(argv: list[str] | None = None) -> int:
             hints.append("Try a lower --min-priority or a higher --top.")
         if args.max_cost is not None:
             hints.append("Try a higher --max-cost.")
+        if args.min_cost is not None:
+            hints.append("Try a lower --min-cost.")
         if args.min_hours is not None:
             hints.append("Try a lower --min-hours.")
         if args.max_hours is not None:

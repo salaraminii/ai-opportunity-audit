@@ -82,6 +82,11 @@ These options print a list and stop. They do not need an answers file.
   most expensive. For example, `--max-cost medium` hides the `high` ones. An
   opportunity with no cost estimate is kept. Use `--list-cost-levels` to see the
   ranges. The default is to hide none. It runs before `--top`.
+- `--min-cost LEVEL`: hide the opportunities with a lower cost level than
+  LEVEL. The levels are the same as for `--max-cost`. For example,
+  `--min-cost medium` hides the `low` ones. An opportunity with no cost estimate
+  is hidden, because its cost is not known. The default is to hide none. It
+  runs before `--top`.
 - `--min-hours NUMBER`: hide the opportunities that save fewer hours per week
   than NUMBER. The check uses the highest hours estimate, after the fit is
   applied. An opportunity with no estimate counts as zero hours. The number
