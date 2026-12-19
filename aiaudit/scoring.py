@@ -87,6 +87,25 @@ def total_hours_saved(results: list[ScoredOpportunity]) -> tuple[float, float]:
     return (round(low, 1), round(high, 1))
 
 
+def average_hours_saved(results: list[ScoredOpportunity]) -> tuple[float, float]:
+    """Return the average hours saved per week for each result.
+
+    The average is the total divided by the number of results.
+    A result that has no estimate counts as zero.
+    Return (0.0, 0.0) when there are no results.
+    """
+    if not results:
+        return (0.0, 0.0)
+    low = high = 0.0
+    for r in results:
+        hours = r.hours_saved
+        if hours is not None:
+            low += hours[0]
+            high += hours[1]
+    count = len(results)
+    return (round(low / count, 1), round(high / count, 1))
+
+
 Answer = bool | int
 
 

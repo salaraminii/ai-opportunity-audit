@@ -137,6 +137,12 @@ These options print a list and stop. They do not need an answers file.
   is shown when the low and high totals are the same. No report is made.
   It counts after all the filters and `--top`. If `--count` is also used,
   only the count is printed.
+- `--average-hours`: print only the average hours saved per week for each
+  opportunity that the filters leave, for example `1.5-2.5`. The total is
+  divided by the number of opportunities that are left. An opportunity
+  that has no estimate counts as zero. If the filters leave none, `0` is
+  printed. No report is made. If `--count` or `--total-hours` is also used,
+  only that output is printed.
 
 ## Other options
 

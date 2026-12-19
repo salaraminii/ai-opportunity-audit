@@ -37,7 +37,15 @@ from .i18n import DEFAULT_LANGUAGE, LANGUAGES
 from .json_report import render_json
 from .questions import QUESTIONS
 from .report import format_hours, render_markdown
-from .scoring import MAX_SCALE, MAX_WEIGHT, MIN_WEIGHT, QUADRANTS, score, total_hours_saved
+from .scoring import (
+    MAX_SCALE,
+    MAX_WEIGHT,
+    MIN_WEIGHT,
+    QUADRANTS,
+    average_hours_saved,
+    score,
+    total_hours_saved,
+)
 
 
 def parse_interactive_answer(raw: str) -> bool | int | None:
@@ -508,6 +516,12 @@ def main(argv: list[str] | None = None) -> int:
         "that are left after the filters",
     )
     parser.add_argument(
+        "--average-hours",
+        action="store_true",
+        help="Print only the average hours saved per week for each opportunity "
+        "that is left after the filters",
+    )
+    parser.add_argument(
         "--min-priority",
         type=parse_min_priority,
         default=None,
@@ -804,6 +818,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.total_hours:
         # Print only the total hours, so a script can read it. No report is made.
         print(format_hours(total_hours_saved(results)))
+        return 0
+
+    if args.average_hours:
+        # Print only the average, so a script can read it. No report is made.
+        print(format_hours(average_hours_saved(results)))
         return 0
 
     # score() checked the industry, so it is a known name or None here.
