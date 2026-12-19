@@ -11,6 +11,7 @@ The newest changes are at the top.
 - `--min-effort NUMBER` option that hides the opportunities with an effort below NUMBER (1 to 5).
 - `--min-cost LEVEL` option that hides the opportunities with a lower cost level than LEVEL.
 - `--average-hours` option that prints only the average hours saved per week for the opportunities the filters leave.
+- `--quadrant-counts` option that prints how many opportunities the filters leave in each quadrant.
 
 ## 0.1.0 - 2026-12-17
 

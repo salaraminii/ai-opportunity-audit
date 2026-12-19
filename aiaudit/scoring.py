@@ -106,6 +106,18 @@ def average_hours_saved(results: list[ScoredOpportunity]) -> tuple[float, float]
     return (round(low / count, 1), round(high / count, 1))
 
 
+def count_by_quadrant(results: list[ScoredOpportunity]) -> dict[str, int]:
+    """Return how many results are in each quadrant.
+
+    Every quadrant name is a key, in the order of QUADRANTS. A quadrant
+    with no results has the count 0.
+    """
+    counts = {name: 0 for name in QUADRANTS}
+    for r in results:
+        counts[r.quadrant] += 1
+    return counts
+
+
 Answer = bool | int
 
 
