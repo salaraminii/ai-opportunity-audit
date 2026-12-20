@@ -154,6 +154,11 @@ These options print a list and stop. They do not need an answers file.
   printed, even when its number is `0`. The numbers add up to the `--count`
   value. No report is made. If `--count`, `--total-hours`, `--average-hours`
   or `--quadrant-counts` is also used, only that output is printed.
+- `--area-counts`: print one line for each area with the number of
+  opportunities that the filters leave, for example `sales: 3`. Every area
+  is printed, even when its number is `0`. No report is made. If `--count`,
+  `--total-hours`, `--average-hours`, `--quadrant-counts` or `--cost-counts`
+  is also used, only that output is printed.
 
 ## Other options
 

@@ -13,6 +13,7 @@ The newest changes are at the top.
 - `--average-hours` option that prints only the average hours saved per week for the opportunities the filters leave.
 - `--quadrant-counts` option that prints how many opportunities the filters leave in each quadrant.
 - `--cost-counts` option that prints how many opportunities the filters leave at each cost level.
+- `--area-counts` option that prints how many opportunities the filters leave in each area.
 
 ## 0.1.0 - 2026-12-17
 

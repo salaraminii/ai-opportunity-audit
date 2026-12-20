@@ -118,6 +118,18 @@ def count_by_quadrant(results: list[ScoredOpportunity]) -> dict[str, int]:
     return counts
 
 
+def count_by_area(results: list[ScoredOpportunity]) -> dict[str, int]:
+    """Return how many results are in each area.
+
+    Every area name is a key, in the order of AREAS. An area with no
+    results has the count 0.
+    """
+    counts = {area: 0 for area in AREAS}
+    for r in results:
+        counts[r.opportunity.area] += 1
+    return counts
+
+
 # The label that count_by_cost() uses for an opportunity with no cost estimate.
 NO_COST_LABEL = "no estimate"
 

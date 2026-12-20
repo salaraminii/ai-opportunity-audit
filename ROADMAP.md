@@ -53,6 +53,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] `--average-hours` option that prints the average hours saved per week for the opportunities the filters leave
 - [x] `--quadrant-counts` option that prints how many opportunities the filters leave in each quadrant
 - [x] `--cost-counts` option that prints how many opportunities the filters leave at each cost level
+- [x] `--area-counts` option that prints how many opportunities the filters leave in each area
 
 ## Catalog
 
