@@ -148,6 +148,12 @@ These options print a list and stop. They do not need an answers file.
   quadrant is printed, even when its number is `0`. No report is made. If
   `--count`, `--total-hours` or `--average-hours` is also used, only that
   output is printed.
+- `--cost-counts`: print one line for each cost level (`low`, `medium`, `high`)
+  with the number of opportunities that the filters leave, and one line
+  `no estimate` for the opportunities with no cost estimate. Every line is
+  printed, even when its number is `0`. The numbers add up to the `--count`
+  value. No report is made. If `--count`, `--total-hours`, `--average-hours`
+  or `--quadrant-counts` is also used, only that output is printed.
 
 ## Other options
 

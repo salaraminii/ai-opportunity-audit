@@ -25,7 +25,7 @@ Score rules:
 from collections.abc import Mapping
 from dataclasses import dataclass
 
-from .catalog import AREAS, CATALOG, INDUSTRIES, Opportunity
+from .catalog import AREAS, CATALOG, COST_LEVELS, INDUSTRIES, Opportunity
 from .questions import keys as question_keys
 
 MIN_FIT = 0.5
@@ -115,6 +115,25 @@ def count_by_quadrant(results: list[ScoredOpportunity]) -> dict[str, int]:
     counts = {name: 0 for name in QUADRANTS}
     for r in results:
         counts[r.quadrant] += 1
+    return counts
+
+
+# The label that count_by_cost() uses for an opportunity with no cost estimate.
+NO_COST_LABEL = "no estimate"
+
+
+def count_by_cost(results: list[ScoredOpportunity]) -> dict[str, int]:
+    """Return how many results are at each cost level.
+
+    Every cost level is a key, from low to high. The key NO_COST_LABEL
+    counts the results with no cost estimate. Every key is in the dict,
+    even when its count is 0.
+    """
+    counts = {level: 0 for level in COST_LEVELS}
+    counts[NO_COST_LABEL] = 0
+    for r in results:
+        cost = r.opportunity.cost_per_month
+        counts[cost if cost is not None else NO_COST_LABEL] += 1
     return counts
 
 

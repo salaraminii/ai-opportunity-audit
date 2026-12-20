@@ -43,6 +43,7 @@ from .scoring import (
     MIN_WEIGHT,
     QUADRANTS,
     average_hours_saved,
+    count_by_cost,
     count_by_quadrant,
     score,
     total_hours_saved,
@@ -529,6 +530,12 @@ def main(argv: list[str] | None = None) -> int:
         "are in each quadrant, one line for each quadrant",
     )
     parser.add_argument(
+        "--cost-counts",
+        action="store_true",
+        help="Print only how many opportunities that are left after the filters "
+        "are at each cost level, one line for each level and one for no estimate",
+    )
+    parser.add_argument(
         "--min-priority",
         type=parse_min_priority,
         default=None,
@@ -836,6 +843,12 @@ def main(argv: list[str] | None = None) -> int:
         # Print one "name: number" line for each quadrant. No report is made.
         for name, number in count_by_quadrant(results).items():
             print(f"{name}: {number}")
+        return 0
+
+    if args.cost_counts:
+        # Print one "level: number" line for each cost level. No report is made.
+        for level, number in count_by_cost(results).items():
+            print(f"{level}: {number}")
         return 0
 
     # score() checked the industry, so it is a known name or None here.
