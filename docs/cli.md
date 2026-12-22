@@ -108,6 +108,10 @@ These options print a list and stop. They do not need an answers file.
   fit is a number from 0 to 1 that shows how well the answers match the
   opportunity. The number must be from 0 to 1. The default is to hide none. It
   runs before `--top`. See `docs/scoring.md`.
+- `--max-fit NUMBER`: hide the opportunities with a fit above this number. The
+  fit is a number from 0 to 1, as for `--min-fit`. The number must be from 0 to
+  1. For example, `--max-fit 0.5` shows only the opportunities that fit the
+  answers less well. The default is to hide none. It runs before `--top`.
 - `--max-effort NUMBER`: hide the opportunities with an effort above this
   number. The effort is a whole number from 1 to 5, where 1 is the least work.
   The number must be a whole number from 1 to 5. For example, `--max-effort 2`

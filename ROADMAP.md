@@ -55,6 +55,7 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 - [x] `--cost-counts` option that prints how many opportunities the filters leave at each cost level
 - [x] `--area-counts` option that prints how many opportunities the filters leave in each area
 - [x] `--max-impact NUMBER` option that hides the opportunities with an impact above NUMBER (1 to 5)
+- [x] `--max-fit NUMBER` option that hides the opportunities with a fit above NUMBER (0 to 1)
 
 ## Catalog
 

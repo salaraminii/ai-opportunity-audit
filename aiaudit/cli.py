@@ -207,6 +207,17 @@ def parse_min_fit(text: str) -> float:
     return value
 
 
+def parse_max_fit(text: str) -> float:
+    """Parse one "--max-fit NUMBER" value. The number must be from 0 to 1."""
+    try:
+        value = float(text)
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"'{text}' is not a number") from None
+    if not 0 <= value <= 1:
+        raise argparse.ArgumentTypeError(f"'{text}' must be from 0 to 1")
+    return value
+
+
 def parse_max_cost(text: str) -> str:
     """Parse one "--max-cost LEVEL" value. The level must be a cost level name."""
     if text not in COST_LEVELS:
@@ -619,6 +630,14 @@ def main(argv: list[str] | None = None) -> int:
         "The default is to hide none.",
     )
     parser.add_argument(
+        "--max-fit",
+        type=parse_max_fit,
+        default=None,
+        metavar="NUMBER",
+        help="Hide the opportunities with a fit above this number (0 to 1). "
+        "The default is to hide none.",
+    )
+    parser.add_argument(
         "--min-hours",
         type=parse_min_hours,
         default=None,
@@ -791,6 +810,8 @@ def main(argv: list[str] | None = None) -> int:
         ]
     if args.min_fit is not None:
         results = [r for r in results if r.fit >= args.min_fit]
+    if args.max_fit is not None:
+        results = [r for r in results if r.fit <= args.max_fit]
     if args.max_effort is not None:
         results = [r for r in results if r.effort <= args.max_effort]
     if args.min_effort is not None:
@@ -837,6 +858,8 @@ def main(argv: list[str] | None = None) -> int:
             hints.append("Try a higher --max-impact.")
         if args.min_fit is not None:
             hints.append("Try a lower --min-fit.")
+        if args.max_fit is not None:
+            hints.append("Try a higher --max-fit.")
         if args.max_effort is not None:
             hints.append("Try a higher --max-effort.")
         if args.min_effort is not None:
