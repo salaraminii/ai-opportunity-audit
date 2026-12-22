@@ -100,6 +100,10 @@ These options print a list and stop. They do not need an answers file.
 - `--min-impact NUMBER`: hide the opportunities with an impact below this
   number. The impact is a whole number from 1 to 5. The number must be a whole
   number from 1 to 5. The default is to hide none. It runs before `--top`.
+- `--max-impact NUMBER`: hide the opportunities with an impact above this
+  number. The impact is a whole number from 1 to 5. The number must be a whole
+  number from 1 to 5. For example, `--max-impact 2` shows only the low-impact
+  opportunities. The default is to hide none. It runs before `--top`.
 - `--min-fit NUMBER`: hide the opportunities with a fit below this number. The
   fit is a number from 0 to 1 that shows how well the answers match the
   opportunity. The number must be from 0 to 1. The default is to hide none. It

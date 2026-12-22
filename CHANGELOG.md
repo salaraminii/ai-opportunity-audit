@@ -7,6 +7,7 @@ The newest changes are at the top.
 
 ### Added
 
+- `--max-impact NUMBER` option that hides the opportunities with an impact above NUMBER (1 to 5).
 - `--max-hours NUMBER` option that hides the opportunities that save more hours per week than NUMBER.
 - `--min-effort NUMBER` option that hides the opportunities with an effort below NUMBER (1 to 5).
 - `--min-cost LEVEL` option that hides the opportunities with a lower cost level than LEVEL.
