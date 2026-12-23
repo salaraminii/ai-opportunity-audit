@@ -44,6 +44,10 @@ Errors go to the terminal (stderr). The command then stops with exit code 2.
 - `Error: cannot read the answers file: ...`
   The path is wrong, or the file cannot be opened. Check the path and the file permissions.
 
+- `Error: cannot write the report: ...`
+  The report file could not be saved. The folder may be a file, or you may not have
+  permission to write there. Choose another `--out` path, or fix the folder permissions.
+
 - `Error: unknown language 'CODE'. Use one of: ...`
   The `--lang` code is not supported.
   Run `python -m aiaudit --list-languages` to see the valid codes.

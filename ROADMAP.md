@@ -109,6 +109,8 @@ with `[x]` in the same commit as the change. Add new tasks when you find them.
 
 ## Docs
 
+- [x] Troubleshooting entry for `cannot write the report` (with a test)
+
 - [x] Guide: how to run an audit interview with a business owner
 - [x] Example business: restaurant
 - [x] Example business: accounting firm

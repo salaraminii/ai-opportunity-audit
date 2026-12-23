@@ -11,6 +11,7 @@ PACKAGE_SOURCE = "\n".join(
 # Each text below is part of a message that the code prints or raises.
 MESSAGE_PARTS = [
     "Unknown question key:",
+    "cannot write the report:",
     "must be true, false or a number from 0 to",
     "Unknown area:",
     "must be a number",
