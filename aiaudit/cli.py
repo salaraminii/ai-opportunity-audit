@@ -573,6 +573,14 @@ def main(argv: list[str] | None = None) -> int:
         "The default is to hide none.",
     )
     parser.add_argument(
+        "--max-priority",
+        type=parse_min_priority,
+        default=None,
+        metavar="NUMBER",
+        help="Hide the opportunities with a priority above this number. "
+        "The default is to hide none.",
+    )
+    parser.add_argument(
         "--max-cost",
         type=parse_max_cost,
         default=None,
@@ -789,6 +797,8 @@ def main(argv: list[str] | None = None) -> int:
         results = [r for r in results if r.opportunity.area == args.area]
     if args.min_priority is not None:
         results = [r for r in results if r.priority >= args.min_priority]
+    if args.max_priority is not None:
+        results = [r for r in results if r.priority <= args.max_priority]
     if args.max_cost is not None:
         # Levels are listed from low to high, so a lower index is a lower cost.
         # An opportunity with no cost estimate is kept.
@@ -844,6 +854,8 @@ def main(argv: list[str] | None = None) -> int:
         hints = []
         if args.min_priority is not None or args.top:
             hints.append("Try a lower --min-priority or a higher --top.")
+        if args.max_priority is not None:
+            hints.append("Try a higher --max-priority.")
         if args.max_cost is not None:
             hints.append("Try a higher --max-cost.")
         if args.min_cost is not None:

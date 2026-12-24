@@ -77,6 +77,10 @@ These options print a list and stop. They do not need an answers file.
   NUMBER. The number must be 0 or more. The default is to hide none.
   It runs before `--top`.
   If the filters hide every opportunity, a warning is printed.
+- `--max-priority NUMBER`: hide the opportunities with a priority above
+  NUMBER. The number must be 0 or more. The default is to hide none.
+  It runs before `--top`.
+  If the filters hide every opportunity, a warning is printed.
 - `--max-cost LEVEL`: hide the opportunities with a higher cost level than
   LEVEL. The levels are `low`, `medium` and `high`, from the cheapest to the
   most expensive. For example, `--max-cost medium` hides the `high` ones. An

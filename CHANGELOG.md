@@ -7,6 +7,7 @@ The newest changes are at the top.
 
 ### Added
 
+- `--max-priority NUMBER` option that hides the opportunities with a priority above NUMBER.
 - `--max-fit NUMBER` option that hides the opportunities with a fit above NUMBER (0 to 1).
 - `--max-impact NUMBER` option that hides the opportunities with an impact above NUMBER (1 to 5).
 - `--max-hours NUMBER` option that hides the opportunities that save more hours per week than NUMBER.
