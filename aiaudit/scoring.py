@@ -106,6 +106,18 @@ def average_hours_saved(results: list[ScoredOpportunity]) -> tuple[float, float]
     return (round(low / count, 1), round(high / count, 1))
 
 
+def average_priority(results: list[ScoredOpportunity]) -> float:
+    """Return the average priority of the results, rounded to 2 decimals.
+
+    The average is the total divided by the number of results.
+    Return 0.0 when there are no results.
+    """
+    if not results:
+        return 0.0
+    total = sum(r.priority for r in results)
+    return round(total / len(results), 2)
+
+
 def count_by_quadrant(results: list[ScoredOpportunity]) -> dict[str, int]:
     """Return how many results are in each quadrant.
 
