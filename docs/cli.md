@@ -155,6 +155,11 @@ These options print a list and stop. They do not need an answers file.
   that has no estimate counts as zero. If the filters leave none, `0` is
   printed. No report is made. If `--count` or `--total-hours` is also used,
   only that output is printed.
+- `--total-priority`: print only the total priority for the opportunities
+  that the filters leave, for example `12.50`. The number has two decimal
+  places. If the filters leave none, `0.00` is printed. No report is made.
+  If `--count`, `--total-hours`, `--average-hours` or `--average-priority`
+  is also used, only that output is printed.
 - `--average-priority`: print only the average priority for each opportunity
   that the filters leave, for example `4.25`. The total is divided by the
   number of opportunities that are left. The number has two decimal places.

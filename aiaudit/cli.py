@@ -49,6 +49,7 @@ from .scoring import (
     count_by_quadrant,
     score,
     total_hours_saved,
+    total_priority,
 )
 
 
@@ -548,6 +549,12 @@ def main(argv: list[str] | None = None) -> int:
         "that is left after the filters",
     )
     parser.add_argument(
+        "--total-priority",
+        action="store_true",
+        help="Print only the total priority for the opportunities "
+        "that are left after the filters",
+    )
+    parser.add_argument(
         "--average-priority",
         action="store_true",
         help="Print only the average priority for the opportunities "
@@ -909,6 +916,11 @@ def main(argv: list[str] | None = None) -> int:
     if args.average_hours:
         # Print only the average, so a script can read it. No report is made.
         print(format_hours(average_hours_saved(results)))
+        return 0
+
+    if args.total_priority:
+        # Print only the total, so a script can read it. No report is made.
+        print(f"{total_priority(results):.2f}")
         return 0
 
     if args.average_priority:

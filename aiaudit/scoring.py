@@ -118,6 +118,14 @@ def average_priority(results: list[ScoredOpportunity]) -> float:
     return round(total / len(results), 2)
 
 
+def total_priority(results: list[ScoredOpportunity]) -> float:
+    """Return the sum of the priorities of all results, rounded to 2 decimals.
+
+    Return 0.0 when there are no results.
+    """
+    return round(sum(r.priority for r in results), 2)
+
+
 def count_by_quadrant(results: list[ScoredOpportunity]) -> dict[str, int]:
     """Return how many results are in each quadrant.
 
